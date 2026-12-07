@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8f6">
+<title>КАДР AI — HR Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--green:#168653;--green2:#0e7044;--green-bg:#eaf5ee;--ink:#17231c;--muted:#7b877e;--line:#e7ece8;--bg:#f6f8f6;--white:#fff;--red:#c65b54;--amber:#b98232;--shadow:0 2px 12px rgba(20,50,30,.035)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:13px}button,input,select{font:inherit}button{cursor:pointer}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 28px}.brand-symbol{width:35px;height:35px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:19px;font-weight:800}.brand-title{font-size:17px;font-weight:800;letter-spacing:-.7px}.brand-sub{font-size:9px;color:#8b978e;letter-spacing:1.55px;font-weight:700;margin-top:2px}
+.nav-caption{padding:10px 12px 8px;color:#a0aaa2;font-size:9px;letter-spacing:1.3px;font-weight:800}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#647067;padding:11px 12px;border-radius:9px;text-align:left;font-weight:600;font-size:12px}.nav button:hover,.nav button.active{background:var(--green-bg);color:var(--green2)}.nav-ico{font-size:16px;width:18px;text-align:center}.side-bottom{margin-top:auto}.side-note{background:#f3f8f4;border:1px solid #e6f0e8;padding:14px;border-radius:11px;margin:12px 2px 16px}.side-note b{font-size:11px}.side-note p{font-size:10px;line-height:1.55;color:var(--muted);margin:6px 0 0}.profile{border-top:1px solid var(--line);padding:15px 7px 0;display:flex;align-items:center;gap:10px}.avatar{width:32px;height:32px;border-radius:50%;background:#e8eee9;color:#526158;display:grid;place-items:center;font-weight:800;font-size:10px}.profile b{font-size:11px}.profile small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+main{min-width:0;padding:27px 34px 35px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.crumb{font-size:10px;color:#929d94;margin-bottom:6px}.page-title{font-size:23px;font-weight:800;letter-spacing:-.9px}.top-actions{display:flex;align-items:center;gap:10px}.demo-pill{border:1px solid #dcebe0;background:#f3faf5;color:var(--green2);border-radius:20px;padding:7px 10px;font-size:10px;font-weight:700}.icon-btn{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:9px;color:#68756b}.page{display:none}.page.active{display:block}
+.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.intro h2{font-size:14px;margin:0 0 4px}.intro p{font-size:11px;color:var(--muted);margin:0}.select{border:1px solid var(--line);background:#fff;padding:9px 11px;border-radius:8px;color:#536057;font-size:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}.kpi-label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;font-weight:600}.kpi-icon{width:28px;height:28px;border-radius:8px;background:#eff7f1;color:var(--green);display:grid;place-items:center;font-size:14px}.kpi-value{font-size:25px;font-weight:800;letter-spacing:-1px;margin:11px 0 4px}.kpi-foot{font-size:9px;color:#8b968d}.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}
+.two-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.9fr);gap:14px;margin-bottom:14px}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-head h3{font-size:12px;margin:0;font-weight:800}.muted{color:var(--muted);font-size:9px}.chart-box{height:225px;position:relative}.dept-list{display:grid;gap:15px;padding-top:4px}.dept-line{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:10px}.dept-line strong{font-size:10px}.bar{height:6px;background:#eff2ef;border-radius:10px;grid-column:1/-1;overflow:hidden}.bar span{height:100%;display:block;background:var(--green);border-radius:10px}
+.bottom-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:14px}.table{width:100%;border-collapse:collapse;font-size:10px}.table th{text-align:left;color:#929d94;font-weight:700;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}.table td{padding:11px 7px;border-bottom:1px solid #f0f3f0}.table tr:last-child td{border:0}.status{display:inline-block;padding:4px 7px;border-radius:20px;background:#edf7ef;color:#18794a;font-size:9px;font-weight:800}.status.warn{background:#fbf4e8;color:#9b702a}.status.red{background:#fbefee;color:#b4544e}
+.chat-card{padding:0;overflow:hidden}.chat-head{padding:14px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}.ai-avatar{width:28px;height:28px;border-radius:8px;background:var(--green);color:white;display:grid;place-items:center;font-size:10px;font-weight:800}.chat-head b{font-size:11px}.chat-head small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.chat-body{padding:13px;min-height:164px;max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:9px}.message{font-size:10px;line-height:1.55;padding:9px 11px;border-radius:9px;max-width:96%;white-space:pre-wrap}.message.bot{background:#f2f6f2;align-self:flex-start}.message.user{background:#e8f5ed;align-self:flex-end}.chat-compose{display:flex;gap:7px;padding:11px;border-top:1px solid var(--line)}.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:10px;outline:none}.chat-compose input:focus{border-color:#9ac8aa}.send{border:0;background:var(--green);color:#fff;border-radius:8px;padding:0 13px;font-weight:800}.sql-btn{border:0;background:transparent;color:var(--green2);font-size:9px;font-weight:800;padding:7px 0 0}.sql-code{display:none;background:#17231c;color:#d9efe0;border-radius:8px;padding:11px;font:9px/1.6 monospace;white-space:pre-wrap;margin-top:8px}.sql-code.show{display:block}
+.section-title{font-size:14px;font-weight:800;margin:2px 0 14px}.section-sub{color:var(--muted);font-size:10px;margin:-8px 0 16px}.metric-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eff2ef;font-size:10px}.metric-row:last-child{border:0}.metric-row strong{font-size:10px}.grade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grade-box{padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}.grade-box b{font-size:12px}.grade-box strong{display:block;font-size:23px;margin:10px 0 3px}.grade-box small{color:var(--muted);font-size:9px}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.history-item b{font-size:11px}.history-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.history-item button{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 9px;font-size:9px;color:#657168}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}.settings-row b{font-size:11px}.settings-row small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.switch{width:34px;height:19px;border:0;border-radius:20px;background:#dce4dd;padding:2px}.switch:after{content:"";display:block;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}.switch.on{background:var(--green)}.switch.on:after{transform:translateX(15px)}
+.footer{text-align:right;color:#a0aaa2;font-size:9px;margin-top:17px}
+@media(max-width:1050px){.shell{grid-template-columns:215px 1fr}main{padding:23px 20px}.kpis{grid-template-columns:repeat(2,1fr)}.two-col,.bottom-grid{grid-template-columns:1fr}.three-col{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.shell{display:block}.sidebar{height:auto;position:relative;padding:12px 12px 9px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:2px 5px 11px}.nav-caption,.side-bottom,.profile{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 10px;font-size:10px}.nav-ico{font-size:13px}main{padding:19px 13px}.page-title{font-size:20px}.topbar{margin-bottom:20px}.demo-pill{display:none}.intro{gap:8px}.intro p{max-width:220px;line-height:1.5}.kpis{gap:8px}.card{padding:12px}.kpi-value{font-size:22px}.two-col,.bottom-grid{gap:9px}.three-col{grid-template-columns:1fr}.grade-grid{grid-template-columns:repeat(2,1fr)}.chart-box{height:205px}.table{font-size:9px}.table th,.table td{padding:9px 4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-symbol">К</div><div><div class="brand-title">КАДР AI</div><div class="brand-sub">HR INTELLIGENCE</div></div></div>
+  <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="nav-ico">▦</span>Обзор</button>
+    <button data-page="analytics"><span class="nav-ico">▤</span>Аналитика</button>
+    <button data-page="structure"><span class="nav-ico">◫</span>Структура</button>
+    <button data-page="movement"><span class="nav-ico">↕</span>Движение персонала</button>
+    <button data-page="history"><span class="nav-ico">◷</span>История запросов</button>
+    <button data-page="settings"><span class="nav-ico">⚙</span>Настройки</button>
+  </nav>
+  <div class="side-bottom"><div class="side-note"><b>Спросите у данных</b><p>Задайте вопрос обычным языком — КАДР AI подготовит нужную аналитику.</p></div><div class="profile"><div class="avatar">HR</div><div><b>HR-специалист</b><small>Демо-профиль</small></div></div></div>
+</aside>
+<main>
+<header class="topbar"><div><div class="crumb">КАДР AI　/　<span id="crumb">ОБЗОР</span></div><div class="page-title" id="pageTitle">Панель аналитики</div></div><div class="top-actions"><span class="demo-pill">● ДЕМО-РЕЖИМ</span><button class="icon-btn" title="Уведомления">♧</button><div class="avatar">HR</div></div></header>
+
+<section class="page active" id="overview">
+  <div class="intro"><div><h2>Добрый день!</h2><p>Основные показатели персонала на одной странице.</p></div><select class="select"><option>Последние 6 месяцев</option><option>Последний год</option><option>Текущий квартал</option></select></div>
+  <div class="kpis">
+    <div class="card"><div class="kpi-label">Численность сотрудников <span class="kpi-icon">♙</span></div><div class="kpi-value">1 248</div><div class="kpi-foot"><span class="up">↑ 8,2%</span> к предыдущему периоду</div></div>
+    <div class="card"><div class="kpi-label">Принято сотрудников <span class="kpi-icon">＋</span></div><div class="kpi-value">86</div><div class="kpi-foot"><span class="up">↑ 12%</span> к предыдущему периоду</div></div>
+    <div class="card"><div class="kpi-label">Уволено сотрудников <span class="kpi-icon">↗</span></div><div class="kpi-value">31</div><div class="kpi-foot"><span class="up">↓ 4%</span> к предыдущему периоду</div></div>
+    <div class="card"><div class="kpi-label">Средний стаж <span class="kpi-icon">◷</span></div><div class="kpi-value">3,4 <small style="font-size:12px">года</small></div><div class="kpi-foot">По текущему составу персонала</div></div>
+  </div>
+  <div class="two-col">
+    <div class="card"><div class="card-head"><h3>Динамика численности</h3><span class="muted">Июль — Декабрь</span></div><div class="chart-box"><canvas id="headcountChart"></canvas></div></div>
+    <div class="card"><div class="card-head"><h3>Сотрудники по подразделениям</h3><span class="muted">Текущий состав</span></div><div class="dept-list">
+      <div class="dept-line"><span>Разработка</span><strong>386</strong><div class="bar"><span style="width:82%"></span></div></div>
+      <div class="dept-line"><span>Продажи</span><strong>274</strong><div class="bar"><span style="width:58%"></span></div></div>
+      <div class="dept-line"><span>Операционный блок</span><strong>231</strong><div class="bar"><span style="width:49%"></span></div></div>
+      <div class="dept-line"><span>Поддержка</span><strong>198</strong><div class="bar"><span style="width:42%"></span></div></div>
+      <div class="dept-line"><span>HR и финансы</span><strong>159</strong><div class="bar"><span style="width:34%"></span></div></div>
+    </div></div>
+  </div>
+  <div class="bottom-grid">
+    <div class="card"><div class="card-head"><h3>Последние изменения</h3><span class="muted">За период</span></div><table class="table"><thead><tr><th>Подразделение</th><th>Изменение</th><th>Тренд</th></tr></thead><tbody><tr><td>Разработка</td><td>+18 сотрудников</td><td><span class="status">Рост</span></td></tr><tr><td>Продажи</td><td>+11 сотрудников</td><td><span class="status">Рост</span></td></tr><tr><td>Поддержка</td><td>−3 сотрудника</td><td><span class="status warn">Снижение</span></td></tr><tr><td>Финансы</td><td>+2 сотрудника</td><td><span class="status">Рост</span></td></tr></tbody></table></div>
+    <div class="card chat-card"><div class="chat-head"><div class="ai-avatar">AI</div><div><b>Спросите КАДР AI</b><small>Ассистент по кадровой аналитике · демо</small></div></div><div class="chat-body" id="chatBody"><div class="message bot">Здравствуйте! Я помогу разобраться в кадровых показателях. Попробуйте спросить: «В каких отделах выросла численность?»</div></div><div class="chat-compose"><input id="question" placeholder="Задайте вопрос по HR-данным..."><button class="send" id="sendBtn">↑</button></div></div>
+  </div>
+</section>
+
+<section class="page" id="analytics">
+  <div class="intro"><div><h2>Аналитика персонала</h2><p>Динамика ключевых HR-показателей за выбранный период.</p></div><select class="select"><option>Последние 6 месяцев</option><option>Последний год</option></select></div>
+  <div class="kpis">
+    <div class="card"><div class="kpi-label">Средняя численность <span class="kpi-icon">♙</span></div><div class="kpi-value">1 206</div><div class="kpi-foot">За рассматриваемый период</div></div>
+    <div class="card"><div class="kpi-label">Прирост персонала <span class="kpi-icon">↗</span></div><div class="kpi-value">+55</div><div class="kpi-foot">Найм минус выбытие</div></div>
+    <div class="card"><div class="kpi-label">Принято <span class="kpi-icon">＋</span></div><div class="kpi-value">86</div><div class="kpi-foot">За 6 месяцев</div></div>
+    <div class="card"><div class="kpi-label">Уволено <span class="kpi-icon">−</span></div><div class="kpi-value">31</div><div class="kpi-foot">За 6 месяцев</div></div>
+  </div>
+  <div class="two-col"><div class="card"><div class="card-head"><h3>Численность по месяцам</h3><span class="muted">Человек</span></div><div class="chart-box"><canvas id="analyticsHeadcount"></canvas></div></div><div class="card"><div class="card-head"><h3>Найм и увольнения</h3><span class="muted">Человек</span></div><div class="chart-box"><canvas id="hireChart"></canvas></div></div></div>
+  <div class="card"><div class="card-head"><h3>Сводка показателей</h3><span class="muted">Демонстрационные данные</span></div><table class="table"><thead><tr><th>Показатель</th><th>Значение</th><th>Изменение</th><th>Комментарий</th></tr></thead><tbody><tr><td>Численность</td><td>1 248</td><td class="up">+8,2%</td><td>Положительная динамика</td></tr><tr><td>Найм</td><td>86</td><td class="up">+12%</td><td>Выше предыдущего периода</td></tr><tr><td>Увольнения</td><td>31</td><td class="up">−4%</td><td>Снижение количества</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="structure">
+  <div class="intro"><div><h2>Структура персонала</h2><p>Распределение сотрудников по подразделениям и грейдам.</p></div><span class="demo-pill">1 248 сотрудников</span></div>
+  <div class="two-col"><div class="card"><div class="card-head"><h3>Распределение по подразделениям</h3><span class="muted">Человек</span></div><div class="chart-box"><canvas id="deptChart"></canvas></div></div><div class="card"><div class="card-head"><h3>Распределение по грейдам</h3><span class="muted">Доля персонала</span></div><div class="chart-box"><canvas id="gradeChart"></canvas></div></div></div>
+  <div class="card"><div class="card-head"><h3>Подразделения</h3><span class="muted">Текущий состав</span></div><table class="table"><thead><tr><th>Подразделение</th><th>Численность</th><th>Доля</th><th>Изменение за период</th></tr></thead><tbody><tr><td>Разработка</td><td>386</td><td>30,9%</td><td class="up">+18</td></tr><tr><td>Продажи</td><td>274</td><td>22,0%</td><td class="up">+11</td></tr><tr><td>Операционный блок</td><td>231</td><td>18,5%</td><td class="up">+9</td></tr><tr><td>Поддержка</td><td>198</td><td>15,9%</td><td class="down">−3</td></tr><tr><td>HR и финансы</td><td>159</td><td>12,7%</td><td class="up">+2</td></tr></tbody></table></div>
+  <div style="height:14px"></div><div class="section-title">Распределение по грейдам</div><div class="grade-grid"><div class="grade-box"><b>Junior</b><strong>286</strong><small>22,9% команды</small></div><div class="grade-box"><b>Middle</b><strong>498</strong><small>39,9% команды</small></div><div class="grade-box"><b>Senior</b><strong>351</strong><small>28,1% команды</small></div><div class="grade-box"><b>Lead</b><strong>113</strong><small>9,1% команды</small></div></div>
+</section>
+
+<section class="page" id="movement">
+  <div class="intro"><div><h2>Движение персонала</h2><p>Найм, увольнения и чистое изменение численности.</p></div><select class="select"><option>Последние 6 месяцев</option><option>Последний год</option></select></div>
+  <div class="kpis"><div class="card"><div class="kpi-label">Принято <span class="kpi-icon">＋</span></div><div class="kpi-value">86</div><div class="kpi-foot"><span class="up">↑ 12%</span> к прошлому периоду</div></div><div class="card"><div class="kpi-label">Уволено <span class="kpi-icon">−</span></div><div class="kpi-value">31</div><div class="kpi-foot"><span class="up">↓ 4%</span> к прошлому периоду</div></div><div class="card"><div class="kpi-label">Чистый прирост <span class="kpi-icon">↗</span></div><div class="kpi-value">+55</div><div class="kpi-foot">Найм минус увольнения</div></div><div class="card"><div class="kpi-label">Текучесть <span class="kpi-icon">%</span></div><div class="kpi-value">2,6%</div><div class="kpi-foot">Условный демо-показатель</div></div></div>
+  <div class="two-col"><div class="card"><div class="card-head"><h3>Найм и увольнения по месяцам</h3><span class="muted">Человек</span></div><div class="chart-box"><canvas id="movementChart"></canvas></div></div><div class="card"><div class="card-head"><h3>Вывод ассистента</h3><span class="status">AI-анализ</span></div><p style="font-size:11px;line-height:1.7;color:#526057">За рассматриваемый период принято больше сотрудников, чем выбыло. Чистый прирост составляет 55 человек. Для более точной оценки кадровой ситуации рекомендуется отдельно изучить причины увольнений и динамику по подразделениям.</p><div style="border-top:1px solid var(--line);padding-top:12px;margin-top:14px"><div class="muted">Что можно изучить дальше</div><div class="metric-row"><span>Увольнения по подразделениям</span><strong>→</strong></div><div class="metric-row"><span>Динамика найма по месяцам</span><strong>→</strong></div><div class="metric-row"><span>Текучесть по грейдам</span><strong>→</strong></div></div></div></div>
+  <div class="card"><div class="card-head"><h3>Последние кадровые изменения</h3><span class="muted">Обезличенные демо-данные</span></div><table class="table"><thead><tr><th>Месяц</th><th>Подразделение</th><th>Найм</th><th>Выбытие</th><th>Баланс</th></tr></thead><tbody><tr><td>Декабрь</td><td>Разработка</td><td>18</td><td>4</td><td class="up">+14</td></tr><tr><td>Ноябрь</td><td>Продажи</td><td>15</td><td>6</td><td class="up">+9</td></tr><tr><td>Октябрь</td><td>Операционный блок</td><td>14</td><td>5</td><td class="up">+9</td></tr><tr><td>Сентябрь</td><td>Поддержка</td><td>10</td><td>7</td><td class="up">+3</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="history">
+  <div class="intro"><div><h2>История запросов</h2><p>Ранее заданные вопросы и результаты анализа.</p></div><button class="select" id="clearHistory">Очистить историю</button></div>
+  <div class="card" id="historyList">
+    <div class="history-item"><div><b>Покажи динамику численности за последние 6 месяцев</b><small>Сегодня, 10:42 · Аналитика численности</small></div><button data-question="Покажи динамику численности за последние 6 месяцев">Повторить запрос</button></div>
+    <div class="history-item"><div><b>В каких подразделениях больше всего сотрудников?</b><small>Сегодня, 10:18 · Структура персонала</small></div><button data-question="В каких подразделениях больше всего сотрудников?">Повторить запрос</button></div>
+    <div class="history-item"><div><b>Сравни найм и увольнения за период</b><small>Вчера, 16:35 · Движение персонала</small></div><button data-question="Сравни найм и увольнения за период">Повторить запрос</button></div>
+    <div class="history-item"><div><b>Покажи распределение сотрудников по грейдам</b><small>Вчера, 14:12 · Структура персонала</small></div><button data-question="Покажи распределение сотрудников по грейдам">Повторить запрос</button></div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="intro"><div><h2>Настройки</h2><p>Параметры демонстрационного рабочего пространства.</p></div></div>
+  <div class="card" style="max-width:760px"><div class="section-title">Рабочее пространство</div>
+    <div class="settings-row"><div><b>Название продукта</b><small>КАДР AI · HR Intelligence Platform</small></div><span class="status">Активно</span></div>
+    <div class="settings-row"><div><b>Режим работы</b><small>Демонстрационные данные, без подключения к корпоративной БД</small></div><span class="status warn">Демо</span></div>
+    <div class="settings-row"><div><b>Показывать SQL в ответах</b><small>Разворачивать пример SQL-запроса под ответом ассистента</small></div><button class="switch on" aria-label="Переключить показ SQL"></button></div>
+    <div class="settings-row"><div><b>Уведомления</b><small>Показывать уведомления о завершении анализа</small></div><button class="switch" aria-label="Переключить уведомления"></button></div>
+    <div class="settings-row"><div><b>Пользователь</b><small>HR-специалист · демонстрационный профиль</small></div><span class="muted">Изменить</span></div>
+  </div>
+</section>
+<div class="footer">КАДР AI · Демонстрационный прототип. Все показатели вымышлены.</div>
+</main></div>
+<script>
+const chartDefaults={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#87928a',font:{family:'Manrope',size:9}}},y:{grid:{color:'#edf1ed'},ticks:{color:'#87928a',font:{family:'Manrope',size:9}}}}};
+function lineChart(id,labels,data){const el=document.getElementById(id);if(!el)return;new Chart(el,{type:'line',data:{labels,datasets:[{data,borderColor:'#168653',backgroundColor:'rgba(22,134,83,.08)',fill:true,tension:.35,borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#168653'}]},options:{...chartDefaults,scales:{...chartDefaults.scales,y:{...chartDefaults.scales.y,min:1100,max:1300,ticks:{stepSize:50,color:'#87928a',font:{family:'Manrope',size:9}}}}}})}
+lineChart('headcountChart',['Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],[1153,1170,1182,1205,1221,1248]);
+lineChart('analyticsHeadcount',['Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],[1153,1170,1182,1205,1221,1248]);
+function barChart(id,labels,a,b){const el=document.getElementById(id);if(!el)return;new Chart(el,{type:'bar',data:{labels,datasets:[{label:'Принято',data:a,backgroundColor:'#168653',borderRadius:4},{label:'Уволено',data:b,backgroundColor:'#cbd8ce',borderRadius:4}]},options:{...chartDefaults,plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:8,font:{family:'Manrope',size:9}}}}}})}
+barChart('hireChart',['Июль','Авг','Сен','Окт','Ноя','Дек'],[10,12,13,14,17,20],[5,4,6,5,6,5]);
+barChart('movementChart',['Июль','Авг','Сен','Окт','Ноя','Дек'],[10,12,13,14,17,20],[5,4,6,5,6,5]);
+function doughnut(id,labels,data){const el=document.getElementById(id);if(!el)return;new Chart(el,{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:['#168653','#69ad83','#a6cbb2','#d0e3d4','#e8f0e9'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,padding:13,font:{family:'Manrope',size:9}}}}}})}
+doughnut('deptChart',['Разработка','Продажи','Операционный блок','Поддержка','HR и финансы'],[386,274,231,198,159]);
+doughnut('gradeChart',['Junior','Middle','Senior','Lead'],[286,498,351,113]);
+const pages={overview:['ОБЗОР','Панель аналитики'],analytics:['АНАЛИТИКА','Аналитика персонала'],structure:['СТРУКТУРА','Структура персонала'],movement:['ДВИЖЕНИЕ ПЕРСОНАЛА','Движение персонала'],history:['ИСТОРИЯ ЗАПРОСОВ','История запросов'],settings:['НАСТРОЙКИ','Настройки']};
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.page;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.getElementById('crumb').textContent=pages[id][0];document.getElementById('pageTitle').textContent=pages[id][1];window.scrollTo({top:0,behavior:'smooth'});}));
+const chatBody=document.getElementById('chatBody'),question=document.getElementById('question');
+function addMsg(text,kind){const d=document.createElement('div');d.className='message '+kind;d.textContent=text;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;}
+function answer(q){const s=q.toLowerCase();let a,sql;
+if(s.includes('отдел')||s.includes('подраздел')){a='По демонстрационным данным больше всего сотрудников работает в подразделении «Разработка» — 386 человек. Далее идут продажи (274) и операционный блок (231).';sql="SELECT department, COUNT(DISTINCT employee_id) AS headcount\\nFROM employees\\nWHERE status = 'active'\\nGROUP BY department\\nORDER BY headcount DESC;";}
+else if(s.includes('текуч')||s.includes('увольн')){a='За демонстрационный период принято 86 сотрудников, выбыл 31. Чистый прирост — 55 человек. Для корректного расчёта текучести нужно согласовать методику и среднюю численность за период.';sql="SELECT movement_type, COUNT(*) AS employees\\nFROM employee_movements\\nWHERE movement_date >= CURRENT_DATE - INTERVAL '6 months'\\nGROUP BY movement_type;";}
+else if(s.includes('грейд')){a='В демо-наборе преобладает грейд Middle — 498 сотрудников (39,9%). Senior — 351, Junior — 286, Lead — 113.';sql="SELECT grade, COUNT(*) AS employees\\nFROM employees\\nWHERE status = 'active'\\nGROUP BY grade\\nORDER BY employees DESC;";}
+else{a='По демонстрационным данным численность выросла с 1 153 до 1 248 сотрудников (+8,2%). Рост наблюдается на протяжении всего периода. Можно дополнительно изучить найм и выбытие по подразделениям.';sql="SELECT DATE_TRUNC('month', snapshot_date) AS month,\\n       COUNT(DISTINCT employee_id) AS headcount\\nFROM employee_snapshots\\nWHERE snapshot_date >= CURRENT_DATE - INTERVAL '6 months'\\nGROUP BY month ORDER BY month;";}
+addMsg(a,'bot');const wrap=document.createElement('div');const toggle=document.createElement('button');toggle.className='sql-btn';toggle.textContent='⌄ Показать SQL-запрос';const pre=document.createElement('pre');pre.className='sql-code';pre.textContent=sql;toggle.onclick=()=>{pre.classList.toggle('show');toggle.textContent=pre.classList.contains('show')?'⌃ Скрыть SQL-запрос':'⌄ Показать SQL-запрос';};wrap.append(toggle,pre);chatBody.appendChild(wrap);chatBody.scrollTop=chatBody.scrollHeight;}
+function send(){const q=question.value.trim();if(!q)return;addMsg(q,'user');question.value='';setTimeout(()=>answer(q),250);}
+document.getElementById('sendBtn').addEventListener('click',send);question.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-page="overview"]').click();question.value=b.dataset.question;send();}));
+document.getElementById('clearHistory').addEventListener('click',()=>{document.getElementById('historyList').innerHTML='<p class="muted">История очищена.</p>';});
+document.querySelectorAll('.switch').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+</script>
+</body></html>
